@@ -2,21 +2,23 @@
 class Clothing {
   final String id;
   final String title;
+  final String category;
   final String size;
+  final String brand;
   final double price;
   final String imageUrl;
   final String description;
-  final String category;
   final int stock;
 
-  const Clothing({
+  Clothing({
     required this.id,
     required this.title,
+    required this.category,
     required this.size,
+    required this.brand,
     required this.price,
     required this.imageUrl,
     required this.description,
-    required this.category,
     required this.stock,
   });
 
@@ -26,25 +28,14 @@ class Clothing {
   ) {
     return Clothing(
       id: id,
-      title: data['title'] as String? ?? '',
-      size: data['size'] as String? ?? '',
-      price: (data['price'] as num?)?.toDouble() ?? 0.0,
-      imageUrl: data['imageUrl'] as String? ?? '',
-      description: data['description'] as String? ?? '',
-      category: data['category'] as String? ?? '',
+      title: data['title'] ?? '',
+      category: data['category'] ?? '',
+      size: data['size'] ?? '',
+      brand: data['brand'] ?? '',
+      price: (data['price'] as num?)?.toDouble() ?? 0,
+      imageUrl: data['imageurl'] ?? '',
+      description: data['description'] ?? '',
       stock: (data['stock'] as num?)?.toInt() ?? 0,
     );
-  }
-
-  Map<String, dynamic> toMap() {
-    return {
-      'title': title,
-      'size': size,
-      'price': price,
-      'imageUrl': imageUrl,
-      'description': description,
-      'category': category,
-      'stock': stock,
-    };
   }
 }
