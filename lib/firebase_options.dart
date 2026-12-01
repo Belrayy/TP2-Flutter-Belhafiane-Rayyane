@@ -69,5 +69,6 @@ class DefaultFirebaseOptions {
     projectId: 'device-streaming-fdf2739d',
     storageBucket: 'device-streaming-fdf2739d.firebasestorage.app',
     iosBundleId: 'com.example.tp2BelhafianeRayyane',
+    
   );
 }
