@@ -112,7 +112,7 @@ class _LoginScreenState extends State<LoginScreen> {
                     const SizedBox(height: 10),
 
                     const Text(
-                      'Welcome Back',
+                      'Connectez-vous pour découvrir notre collection.',
                       textAlign: TextAlign.center,
                       style: TextStyle(
                         fontSize: 23,
@@ -122,14 +122,6 @@ class _LoginScreenState extends State<LoginScreen> {
 
                     const SizedBox(height: 8),
 
-                    const Text(
-                      'Connectez-vous pour découvrir notre collection.',
-                      textAlign: TextAlign.center,
-                      style: TextStyle(
-                        color: Colors.grey,
-                        fontSize: 14,
-                      ),
-                    ),
 
                     const SizedBox(height: 40),
 

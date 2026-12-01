@@ -1,84 +1,80 @@
 
 import 'package:flutter/material.dart';
-import '../../services/auth_service.dart';
-import '../login/login_screen.dart';
 
-class HomeScreen extends StatelessWidget {
+import '../products/buy_screen.dart';
+import '../cart/cart_screen.dart';
+import '../profile/profile_screen.dart';
+
+class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
 
-  Future<void> _logout(BuildContext context) async {
-    await AuthService().signOut();
+  @override
+  State<HomeScreen> createState() => _HomeScreenState();
+}
 
-    if (!context.mounted) return;
+class _HomeScreenState extends State<HomeScreen> {
+  int _selectedIndex = 0;
 
-    Navigator.pushAndRemoveUntil(
-      context,
-      MaterialPageRoute(
-        builder: (_) => const LoginScreen(),
-      ),
-      (route) => false,
-    );
-  }
+  final List<Widget> _screens = const [
+    BuyScreen(),
+    CartScreen(),
+    ProfileScreen(),
+  ];
+
+  final List<String> _titles = [
+    'Fashion Store',
+    'My Cart',
+    'My Profile',
+  ];
 
   @override
   Widget build(BuildContext context) {
-    final user = AuthService().currentUser;
-
     return Scaffold(
       appBar: AppBar(
-        title: const Text(
-          'TP2 - Ecom',
-          style: TextStyle(fontWeight: FontWeight.bold),
+        title: Text(
+          _titles[_selectedIndex],
+          style: const TextStyle(
+            fontWeight: FontWeight.bold,
+            fontSize: 20,
+          ),
         ),
-        actions: [
-          IconButton(
-            onPressed: () => _logout(context),
-            icon: const Icon(Icons.logout),
-            tooltip: 'Déconnexion',
+      ),
+
+      body: IndexedStack(
+        index: _selectedIndex,
+        children: _screens,
+      ),
+
+      bottomNavigationBar: BottomNavigationBar(
+        currentIndex: _selectedIndex,
+        onTap: (index) {
+          setState(() {
+            _selectedIndex = index;
+          });
+        },
+        type: BottomNavigationBarType.fixed,
+        backgroundColor: Colors.white,
+        selectedItemColor: const Color(0xFF252525),
+        unselectedItemColor: Colors.grey,
+        selectedFontSize: 13,
+        unselectedFontSize: 12,
+        items: const [
+          BottomNavigationBarItem(
+            icon: Icon(Icons.shopping_bag_outlined),
+            activeIcon: Icon(Icons.shopping_bag),
+            label: 'Acheter',
+          ),
+          BottomNavigationBarItem(
+            icon: Icon(Icons.shopping_cart_outlined),
+            activeIcon: Icon(Icons.shopping_cart),
+            label: 'Panier',
+          ),
+          BottomNavigationBarItem(
+            icon: Icon(Icons.person_outline),
+            activeIcon: Icon(Icons.person),
+            label: 'Profil',
           ),
         ],
-      ),
-      body: Center(
-        child: Padding(
-          padding: const EdgeInsets.all(24),
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              const Icon(
-                Icons.check_circle_outline,
-                size: 75,
-                color: Colors.green,
-              ),
-              const SizedBox(height: 20),
-              const Text(
-                'Bienvenue !',
-                style: TextStyle(
-                  fontSize: 28,
-                  fontWeight: FontWeight.bold,
-                ),
-              ),
-              const SizedBox(height: 12),
-              Text(
-                user?.email ?? 'Utilisateur',
-                style: const TextStyle(
-                  color: Colors.grey,
-                  fontSize: 15,
-                ),
-              ),
-              const SizedBox(height: 25),
-              const Text(
-                'Votre connexion a réussi.',
-                textAlign: TextAlign.center,
-              ),
-              const SizedBox(height: 30),
-              ElevatedButton.icon(
-                onPressed: () => _logout(context),
-                icon: const Icon(Icons.logout),
-                label: const Text('Se déconnecter'),
-              ),
-            ],
-          ),
-        ),
       ),
     );
   }
