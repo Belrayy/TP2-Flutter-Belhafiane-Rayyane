@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "756054641114",
+    "project_id": "device-streaming-fdf2739d",
+    "storage_bucket": "device-streaming-fdf2739d.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:756054641114:android:cf8416ce855bd9751a58e3",
+        "android_client_info": {
+          "package_name": "com.example.tp2_belhafiane_rayyane"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBUjxtFdCwsh_sqrX_9OjKZx_F5TRpmKMk"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
