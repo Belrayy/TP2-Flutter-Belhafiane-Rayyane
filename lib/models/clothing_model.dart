@@ -33,7 +33,7 @@ class Clothing {
       size: data['size'] ?? '',
       brand: data['brand'] ?? '',
       price: (data['price'] as num?)?.toDouble() ?? 0,
-      imageUrl: data['imageurl'] ?? '',
+      imageUrl: (data['imageUrl'] ?? data['imageurl']) as String? ?? '',
       description: data['description'] ?? '',
       stock: (data['stock'] as num?)?.toInt() ?? 0,
     );
