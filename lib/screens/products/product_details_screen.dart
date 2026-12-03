@@ -1,24 +1,19 @@
-
 import 'package:flutter/material.dart';
 
 import '../../models/clothing_model.dart';
 import '../../services/cart_service.dart';
+import '../../widgets/clothing_image.dart';
 
 class ProductDetailsScreen extends StatefulWidget {
   final Clothing clothing;
 
-  const ProductDetailsScreen({
-    super.key,
-    required this.clothing,
-  });
+  const ProductDetailsScreen({super.key, required this.clothing});
 
   @override
-  State<ProductDetailsScreen> createState() =>
-      _ProductDetailsScreenState();
+  State<ProductDetailsScreen> createState() => _ProductDetailsScreenState();
 }
 
-class _ProductDetailsScreenState
-    extends State<ProductDetailsScreen> {
+class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
   bool _isAdding = false;
 
   Future<void> _addToCart() async {
@@ -30,18 +25,14 @@ class _ProductDetailsScreenState
       if (!mounted) return;
 
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text('Vêtement ajouté au panier'),
-        ),
+        const SnackBar(content: Text('Vêtement ajouté au panier')),
       );
     } catch (e) {
       if (!mounted) return;
 
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text('Erreur : $e'),
-        ),
-      );
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text('Erreur : $e')));
     } finally {
       if (mounted) {
         setState(() => _isAdding = false);
@@ -73,8 +64,8 @@ class _ProductDetailsScreenState
                   borderRadius: BorderRadius.circular(16),
                   child: AspectRatio(
                     aspectRatio: 4 / 3,
-                    child: Image.network(
-                      clothing.imageUrl,
+                    child: ClothingImage(
+                      source: clothing.imageUrl,
                       width: double.infinity,
                       fit: BoxFit.cover,
                       errorBuilder: (context, error, stackTrace) {
@@ -92,10 +83,9 @@ class _ProductDetailsScreenState
                 const SizedBox(height: 24),
                 Text(
                   clothing.title,
-                  style: Theme.of(context)
-                      .textTheme
-                      .headlineSmall
-                      ?.copyWith(fontWeight: FontWeight.bold),
+                  style: Theme.of(context).textTheme.headlineSmall?.copyWith(
+                    fontWeight: FontWeight.bold,
+                  ),
                 ),
                 const SizedBox(height: 20),
                 _buildInfo('Catégorie', clothing.category),
@@ -104,13 +94,10 @@ class _ProductDetailsScreenState
                 const SizedBox(height: 16),
                 Text(
                   '${clothing.price.toStringAsFixed(2)} MAD',
-                  style: Theme.of(context)
-                      .textTheme
-                      .headlineMedium
-                      ?.copyWith(
-                        fontWeight: FontWeight.bold,
-                        color: Theme.of(context).colorScheme.primary,
-                      ),
+                  style: Theme.of(context).textTheme.headlineMedium?.copyWith(
+                    fontWeight: FontWeight.bold,
+                    color: Theme.of(context).colorScheme.primary,
+                  ),
                 ),
                 const SizedBox(height: 28),
                 SizedBox(
@@ -133,15 +120,11 @@ class _ProductDetailsScreenState
                         ? const SizedBox(
                             width: 18,
                             height: 18,
-                            child: CircularProgressIndicator(
-                              strokeWidth: 2,
-                            ),
+                            child: CircularProgressIndicator(strokeWidth: 2),
                           )
                         : const Icon(Icons.shopping_cart_outlined),
                     label: Text(
-                      _isAdding
-                          ? 'Ajout en cours...'
-                          : 'Ajouter au panier',
+                      _isAdding ? 'Ajout en cours...' : 'Ajouter au panier',
                     ),
                     style: ElevatedButton.styleFrom(
                       padding: const EdgeInsets.symmetric(vertical: 16),
@@ -165,9 +148,7 @@ class _ProductDetailsScreenState
             width: 110,
             child: Text(
               label,
-              style: const TextStyle(
-                fontWeight: FontWeight.w600,
-              ),
+              style: const TextStyle(fontWeight: FontWeight.w600),
             ),
           ),
           Expanded(child: Text(value)),

@@ -1,4 +1,3 @@
-
 import 'package:flutter/material.dart';
 
 import '../products/buy_screen.dart';
@@ -21,11 +20,7 @@ class _HomeScreenState extends State<HomeScreen> {
     ProfileScreen(),
   ];
 
-  final List<String> _titles = [
-    'Fashion Store',
-    'My Cart',
-    'My Profile',
-  ];
+  final List<String> _titles = ['Fashion Store', 'My Cart', 'Profil'];
 
   @override
   Widget build(BuildContext context) {
@@ -33,17 +28,11 @@ class _HomeScreenState extends State<HomeScreen> {
       appBar: AppBar(
         title: Text(
           _titles[_selectedIndex],
-          style: const TextStyle(
-            fontWeight: FontWeight.bold,
-            fontSize: 20,
-          ),
+          style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 20),
         ),
       ),
 
-      body: IndexedStack(
-        index: _selectedIndex,
-        children: _screens,
-      ),
+      body: IndexedStack(index: _selectedIndex, children: _screens),
 
       bottomNavigationBar: BottomNavigationBar(
         currentIndex: _selectedIndex,

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../models/clothing_model.dart';
+import 'clothing_image.dart';
 
 class ClothingCard extends StatelessWidget {
   final Clothing clothing;
@@ -27,8 +28,8 @@ class ClothingCard extends StatelessWidget {
                 height: double.infinity,
                 child: clothing.imageUrl.isEmpty
                     ? _imagePlaceholder()
-                    : Image.network(
-                        clothing.imageUrl,
+                    : ClothingImage(
+                        source: clothing.imageUrl,
                         fit: BoxFit.cover,
                         width: 120,
                         loadingBuilder: (context, child, progress) {
@@ -39,9 +40,6 @@ class ClothingCard extends StatelessWidget {
                           );
                         },
                         errorBuilder: (context, error, stackTrace) {
-                          debugPrint('IMAGE ERROR: $error');
-                          debugPrint('IMAGE URL: ${clothing.imageUrl}');
-
                           return _imagePlaceholder();
                         },
                       ),

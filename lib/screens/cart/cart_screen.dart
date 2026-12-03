@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../models/cart_item.dart';
 import '../../services/cart_service.dart';
+import '../../widgets/clothing_image.dart';
 
 class CartScreen extends StatefulWidget {
   const CartScreen({super.key});
@@ -157,8 +158,8 @@ class _CartItemCard extends StatelessWidget {
         children: [
           ClipRRect(
             borderRadius: BorderRadius.circular(10),
-            child: Image.network(
-              item.imageUrl,
+            child: ClothingImage(
+              source: item.imageUrl,
               width: 82,
               height: 96,
               fit: BoxFit.cover,
