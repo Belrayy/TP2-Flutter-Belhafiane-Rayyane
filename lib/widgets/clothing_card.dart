@@ -11,91 +11,94 @@ class ClothingCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Card(
-      margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-      elevation: 1,
-      color: Colors.white,
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
-      clipBehavior: Clip.antiAlias,
-      child: InkWell(
-        onTap: onTap,
-        child: SizedBox(
-          height: 145,
-          child: Row(
-            children: [
-              SizedBox(
-                width: 120,
-                height: double.infinity,
-                child: clothing.imageUrl.isEmpty
-                    ? _imagePlaceholder()
-                    : ClothingImage(
-                        source: clothing.imageUrl,
-                        fit: BoxFit.cover,
-                        width: 120,
-                        loadingBuilder: (context, child, progress) {
-                          if (progress == null) return child;
-
-                          return const Center(
-                            child: CircularProgressIndicator(),
-                          );
-                        },
-                        errorBuilder: (context, error, stackTrace) {
-                          return _imagePlaceholder();
-                        },
-                      ),
-              ),
-
-              Expanded(
-                child: Padding(
-                  padding: const EdgeInsets.all(14),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      Text(
-                        clothing.title,
-                        maxLines: 2,
-                        overflow: TextOverflow.ellipsis,
-                        style: const TextStyle(
-                          fontSize: 16,
-                          fontWeight: FontWeight.bold,
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
+      child: Material(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(18),
+        clipBehavior: Clip.antiAlias,
+        elevation: 0,
+        child: InkWell(
+          onTap: onTap,
+          child: Container(
+            height: 150,
+            decoration: BoxDecoration(
+              border: Border.all(color: const Color(0xFFEAEAE6)),
+              borderRadius: BorderRadius.circular(18),
+            ),
+            child: Row(
+              children: [
+                SizedBox(
+                  width: 128,
+                  height: double.infinity,
+                  child: clothing.imageUrl.isEmpty
+                      ? _imagePlaceholder()
+                      : ClothingImage(
+                          source: clothing.imageUrl,
+                          fit: BoxFit.cover,
+                          width: 120,
+                          loadingBuilder: (context, child, progress) {
+                            if (progress == null) return child;
+                            return const Center(
+                              child: CircularProgressIndicator(),
+                            );
+                          },
+                          errorBuilder: (context, error, stackTrace) {
+                            return _imagePlaceholder();
+                          },
                         ),
-                      ),
-
-                      const SizedBox(height: 10),
-
-                      Text(
-                        'Taille : ${clothing.size}',
-                        style: const TextStyle(
-                          color: Colors.grey,
-                          fontSize: 13,
+                ),
+                Expanded(
+                  child: Padding(
+                    padding: const EdgeInsets.all(14),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        Text(
+                          clothing.title,
+                          maxLines: 2,
+                          overflow: TextOverflow.ellipsis,
+                          style: const TextStyle(
+                            fontSize: 16,
+                            fontWeight: FontWeight.bold,
+                          ),
                         ),
-                      ),
-
-                      const Spacer(),
-
-                      Text(
-                        '${clothing.price.toStringAsFixed(2)} MAD',
-                        style: const TextStyle(
-                          fontSize: 17,
-                          fontWeight: FontWeight.bold,
-                          color: Color(0xFF252525),
+                        const SizedBox(height: 10),
+                        Text(
+                          'Taille : ${clothing.size}',
+                          style: const TextStyle(
+                            color: Color(0xFF777772),
+                            fontSize: 13,
+                          ),
                         ),
-                      ),
-                    ],
+                        const Spacer(),
+                        Text(
+                          '${clothing.price.toStringAsFixed(2)} MAD',
+                          style: const TextStyle(
+                            fontSize: 17,
+                            fontWeight: FontWeight.bold,
+                            color: Color(0xFF252525),
+                          ),
+                        ),
+                      ],
+                    ),
                   ),
                 ),
-              ),
-
-              const Padding(
-                padding: EdgeInsets.only(right: 12),
-                child: Icon(
-                  Icons.arrow_forward_ios,
-                  size: 16,
-                  color: Colors.grey,
+                const Padding(
+                  padding: EdgeInsets.only(right: 12),
+                  child: CircleAvatar(
+                    radius: 16,
+                    backgroundColor: Color(0xFFF2F2EF),
+                    child: Icon(
+                      Icons.arrow_forward_rounded,
+                      size: 17,
+                      color: Color(0xFF252525),
+                    ),
+                  ),
                 ),
-              ),
-            ],
+              ],
+            ),
           ),
         ),
       ),
