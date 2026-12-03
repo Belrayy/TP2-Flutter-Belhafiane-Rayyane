@@ -1,8 +1,9 @@
 import 'package:firebase_auth/firebase_auth.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:image_picker/image_picker.dart';
 
+import '../../services/clothing_classifier_service.dart';
 import '../../services/clothing_service.dart';
 
 const _clothingCategories = [
@@ -19,7 +20,9 @@ const _clothingCategories = [
 ];
 
 class AddClothingScreen extends StatefulWidget {
-  const AddClothingScreen({super.key});
+  final bool autoDetect;
+
+  const AddClothingScreen({super.key, this.autoDetect = false});
 
   @override
   State<AddClothingScreen> createState() => _AddClothingScreenState();
@@ -33,12 +36,16 @@ class _AddClothingScreenState extends State<AddClothingScreen> {
   final _priceController = TextEditingController();
   final _imagePicker = ImagePicker();
   final _clothingService = ClothingService();
+  final _classifier = ClothingClassifierService.instance;
 
   XFile? _image;
   Uint8List? _imageBytes;
   String? _category;
   bool _isPickingImage = false;
+  bool _isDetecting = false;
   bool _isSaving = false;
+  ClothingPrediction? _prediction;
+  String? _detectionMessage;
   String? _errorMessage;
 
   Future<void> _pickImage() async {
@@ -60,7 +67,14 @@ class _AddClothingScreenState extends State<AddClothingScreen> {
       setState(() {
         _image = image;
         _imageBytes = bytes;
+        _prediction = null;
+        _detectionMessage = null;
+        if (widget.autoDetect) _category = null;
       });
+
+      if (widget.autoDetect) {
+        await _detectClothing(bytes);
+      }
     } catch (error) {
       if (mounted) {
         setState(() {
@@ -71,6 +85,50 @@ class _AddClothingScreenState extends State<AddClothingScreen> {
       if (mounted) {
         setState(() {
           _isPickingImage = false;
+        });
+      }
+    }
+  }
+
+  Future<void> _detectClothing(Uint8List imageBytes) async {
+    setState(() {
+      _isDetecting = true;
+      _errorMessage = null;
+    });
+
+    try {
+      final prediction = await _classifier.predict(imageBytes);
+      if (!mounted) return;
+      setState(() {
+        _prediction = prediction;
+        if (prediction == null) {
+          _detectionMessage =
+              'Aucune catégorie reconnue avec assez de confiance. '
+              'Choisis-la dans la liste.';
+          return;
+        }
+
+        _category = prediction.category;
+        if (_titleController.text.trim().isEmpty) {
+          _titleController.text = prediction.title;
+        }
+        _detectionMessage =
+            'Suggestion IA : ${prediction.title} · ${prediction.category} '
+            '(score du modèle : ${(prediction.confidence * 100).round()} %). '
+            'Vérifie le résultat ; tu peux le modifier.';
+      });
+    } catch (error) {
+      if (mounted) {
+        setState(() {
+          _errorMessage =
+              'La reconnaissance locale a échoué : $error. '
+              'Tu peux sélectionner la catégorie manuellement.';
+        });
+      }
+    } finally {
+      if (mounted) {
+        setState(() {
+          _isDetecting = false;
         });
       }
     }
@@ -178,6 +236,23 @@ class _AddClothingScreenState extends State<AddClothingScreen> {
                       ),
                     ),
                   ],
+                  if (_isDetecting) ...[
+                    const SizedBox(height: 12),
+                    const LinearProgressIndicator(),
+                    const SizedBox(height: 8),
+                    const Text('Reconnaissance locale du vêtement…'),
+                  ],
+                  if (_detectionMessage != null) ...[
+                    const SizedBox(height: 12),
+                    Text(
+                      _detectionMessage!,
+                      style: TextStyle(
+                        color: _prediction == null
+                            ? Theme.of(context).colorScheme.onSurfaceVariant
+                            : Theme.of(context).colorScheme.primary,
+                      ),
+                    ),
+                  ],
                   const SizedBox(height: 20),
                   TextFormField(
                     key: const ValueKey('clothing-title'),
@@ -191,7 +266,7 @@ class _AddClothingScreenState extends State<AddClothingScreen> {
                   ),
                   const SizedBox(height: 16),
                   DropdownButtonFormField<String>(
-                    key: const ValueKey('clothing-category'),
+                    key: ValueKey('clothing-category-$_category'),
                     initialValue: _category,
                     isExpanded: true,
                     decoration: const InputDecoration(

@@ -1,6 +1,6 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 
 import '../../services/auth_service.dart';
@@ -185,11 +185,11 @@ class _ProfileScreenState extends State<ProfileScreen> {
               subtitle: const Text('Saisir les informations du vêtement'),
               onTap: () => Navigator.pop(context, 'manual'),
             ),
-            const ListTile(
+            ListTile(
               leading: Icon(Icons.auto_awesome_outlined),
               title: Text('Ajout automatique'),
-              subtitle: Text('Bientôt disponible'),
-              enabled: false,
+              subtitle: Text('Reconnaissance locale de la photo'),
+              onTap: () => Navigator.pop(context, 'automatic'),
             ),
           ],
         ),
@@ -197,10 +197,12 @@ class _ProfileScreenState extends State<ProfileScreen> {
     );
     if (!mounted || option == null) return;
 
-    if (option == 'manual') {
+    if (option == 'manual' || option == 'automatic') {
       final added = await Navigator.push<bool>(
         context,
-        MaterialPageRoute(builder: (_) => const AddClothingScreen()),
+        MaterialPageRoute(
+          builder: (_) => AddClothingScreen(autoDetect: option == 'automatic'),
+        ),
       );
       if (added == true && mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
