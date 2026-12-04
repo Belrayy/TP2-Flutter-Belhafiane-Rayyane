@@ -1,8 +1,25 @@
-# Fashion Store - TP2
+# TP2
 
 Flutter application developed for TP2 - Ecom. It provides email/password
 authentication, a clothing catalogue, a shopping cart, user profiles, and
 local automatic clothing recognition.
+
+## Pour le professeur
+
+### Les images utilisées
+
+![Image test 1](image_test/images.jpeg)
+![Image test 2](image_test/jean.jpg)
+![Image test 3](image_test/sweatshirt.jpeg)
+![Image test 4](image_test/test1.jpg)
+![Image test 5](image_test/test2.jpg)
+
+### Login utilisés pour les test
+
+- Login 1 : test1@tp2.com
+- Login 2 : test2@tp2.com
+- Mot de passe : 12345678
+
 
 ## Features
 
